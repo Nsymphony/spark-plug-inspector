@@ -1,5 +1,8 @@
+import os
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 import streamlit as st
-from tensorflow.keras.models import load_model
+import tf_keras as keras
 from PIL import Image, ImageOps
 import numpy as np
 
@@ -10,7 +13,7 @@ st.markdown("Automated visual inspection prototype for detecting **ceramic crack
 
 @st.cache_resource
 def load_ai_model():
-    model = load_model("keras_model.h5", compile=False)
+    model = keras.models.load_model("keras_model.h5", compile=False)
     with open("labels.txt", "r") as f:
         class_names = [line.strip() for line in f.readlines()]
     return model, class_names
